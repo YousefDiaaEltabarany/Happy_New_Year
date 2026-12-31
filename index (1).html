@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061a3d">
+<meta name="description" content="مفاجأة سنة جديدة لصديقة عزيزة — سنة سعيدة يا ملك">
+<title>سنة سعيدة 2027 | ملك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#061a3d;--blue:#8fd0ff;--blue2:#4b9ee8;--cream:#fbf3e4;--muted:#b9cce2;--panel:#0b2b58dc;--line:#8fd0ff55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 22%,#123c70 0%,#092650 38%,#06152f 78%,#030b1b 100%);color:var(--cream);font:17px/2 Tajawal,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,.lock{position:relative;z-index:1}
+.lock{min-height:100svh;max-width:520px;margin:auto;padding:30px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.lock-card{width:min(100%,410px);padding:32px 22px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#103568e8,#071a3beF);box-shadow:0 18px 70px #0008,0 0 50px #4b9ee822;backdrop-filter:blur(12px)}
+.orbit{width:130px;height:130px;margin:0 auto 20px;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 50%,#fff 0 1.5%,#b8e5ff 3%,#4c9de8 8%,#15477f 28%,#071a3d 60%,transparent 70%);box-shadow:0 0 35px #6bbdff55;animation:float 5s ease-in-out infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:20px -8px;border:1px solid #a8ddff99;border-radius:50%;transform:rotate(35deg)}
+.orbit:after{inset:32px -14px;transform:rotate(-38deg);border-color:#6cbaff88}
+@keyframes float{50%{transform:translateY(-8px)}}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#9fdcff;direction:ltr}
+h1,h2{font-family:Tajawal,sans-serif;font-weight:800;color:var(--blue);margin:0 0 8px;line-height:1.6}
+h1{font-size:clamp(2.7rem,10vw,4.1rem);direction:ltr;text-shadow:0 0 25px #8fd0ff55}
+h2{font-size:clamp(2rem,7vw,2.6rem)}
+.sub{color:#d5e5f4;line-height:2}
+#dots{direction:ltr;letter-spacing:9px;font-size:1.5rem;margin:15px 0 10px;min-height:42px}
+#pad{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:10px;direction:ltr;margin:12px auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.key{height:60px;padding:0;border-radius:50%;border:1px solid #8fd0ff70;background:#ffffff12;color:#e7f5ff;font-size:1.35rem;transition:.2s}
+.key:hover,.key:focus-visible{background:#3987c766;outline:2px solid #a6ddff;outline-offset:2px}
+.key:active{transform:scale(.94)}
+.action{border:1px solid #b4e3ff88;border-radius:30px;padding:9px 24px;background:linear-gradient(110deg,#b7e5ff,#5ca9e8);color:#062044;font-weight:700;box-shadow:0 5px 22px #5ca9e833}
+#error{min-height:27px;color:#ffd0d0;font-size:13px}
+section{min-height:82svh;max-width:620px;margin:auto;padding:62px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero{min-height:100svh}
+.date{font:500 clamp(1.7rem,7vw,2.5rem) Georgia,serif;direction:ltr;color:#d7efff;margin:12px 0}
+.hero .arabic{font:700 1.5rem Tajawal,sans-serif;color:#f5faff}
+.scroll{margin-top:25px;color:#9fdcff;font-size:13px}
+.card{width:100%;padding:23px 22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#0d3265e8,#081c3deF);box-shadow:0 15px 50px #0005}
+.card p{font:500 1.18rem/2.05 Tajawal,sans-serif;margin:0 0 14px;color:#f7f4ed}
+.card p:last-child{margin-bottom:0}
+.signature{color:#a8dcff!important;text-align:left;font-weight:700!important;margin-top:18px!important}
+.friend-note{margin:14px 0 0;color:#bcd8f1;font-size:13px}
+#sky{width:min(300px,88vw);height:min(300px,88vw);position:relative;direction:ltr;margin:10px auto}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sky button{position:absolute;width:42px;height:42px;margin:-21px;padding:0;border:0;background:transparent;color:#a9dcff;font-size:1.7rem;text-shadow:0 0 13px #8fd0ff;transition:.2s}
+#sky button.active{color:white;transform:scale(1.45);text-shadow:0 0 22px white}
+#say{min-height:5.5em;width:100%;display:flex;align-items:center;justify-content:center;padding:15px 18px;border:1px solid #8fd0ff55;border-radius:16px;background:#0b2b58a8;color:#f5faff;font:500 1.12rem/2 Tajawal,sans-serif}
+#progress{color:#9fc9ed;font-size:12px;margin:5px}
+#moon{width:170px;height:170px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 32% 30%,#fff,#cceaff 24%,#7399bd 55%,#254b7a 75%);box-shadow:0 0 0 10px #4a91d055,0 0 50px #8fd0ff66;position:relative}
+#moon:after{content:"";position:absolute;width:42px;height:42px;border-radius:50%;background:#7c9dbd55;top:38px;left:35px;box-shadow:55px 50px 0 -8px #6b8eaf66,-8px 70px 0 -14px #6b8eaf66}
+#moon.on{animation:moonspin 12s linear infinite}
+@keyframes moonspin{to{transform:rotate(360deg)}}
+.music-title{color:#d7efff;font-weight:700}
+#play{margin-top:10px}
+.end{min-height:65svh}
+.end p{font:500 1.15rem/2.15 Tajawal,sans-serif}
+footer{padding:22px 10px 40px;color:#8aa8c6;font-size:11px}
+@media(min-width:650px){.card{padding:30px}.card p{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="eyebrow">A NEW YEAR SURPRISE</div>
+    <h2>اكتبي الرمز</h2>
+    <div class="sub">يوم ميلادك (يوم، شهر، سنة)<br><bdi>Your birthday (DDMMYYYY)</bdi></div>
+    <div id="dots" aria-label="عدد الأرقام المدخلة">••••••••</div>
+    <div id="pad" aria-label="لوحة إدخال الرمز"></div>
+    <p id="error" role="status" aria-live="polite"></p>
+    <button class="action" id="unlock">افتحي المفاجأة ✨</button>
+    <p class="friend-note">أول ما تفتحي المفاجأة، اللحن هيبدأ معاها 🤍</p>
+  </div>
+</div>
+<main id="main" hidden>
+  <section class="hero">
+    <div>
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="eyebrow">A FRESH START • 2027</div>
+      <h1>01 Jan 2027</h1>
+      <div class="arabic">كل عام وأنتِ بخير يا ملك</div>
+      <p dir="ltr">Happy New Year, Malak</p>
+      <p id="count" class="sub"></p>
+      <div class="scroll">انزلي لتحت ↓</div>
+    </div>
+  </section>
+  <section>
+    <h2>رسالتي لكِ</h2>
+    <div class="card">
+      <p>كل سنه وانتي طيبه يا ملك يارب سنه سعيده عليكي يا دوكتور و تحققي فيها كل اللي نفسك فيه و تبقا كلها خير و اخبار حلوه و تنجحي نجاح كبيير و نفضل ديما صحاب طول العمر و ربنا يخليكي لينا و لكل اللي بيحبوكي 🤍</p>
+      <p class="signature">يوسف</p>
+    </div>
+    <p class="friend-note">تهنئة من صاحب بيتمنالك كل الخير والنجاح في السنة الجديدة.</p>
+  </section>
+  <section>
+    <h2>تدري؟</h2>
+    <p class="sub">المسي النجمة اللي بتلمع · <bdi>Tap the glowing star</bdi></p>
+    <div id="sky">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><polyline id="line" fill="none" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg>
+    </div>
+    <p id="progress">نجمة 1 من 24</p>
+    <p id="say" role="status" aria-live="polite">كل نجمة فيها كلمة حلوة أو أمنية للسنة الجديدة ✨</p>
+  </section>
+  <section>
+    <h2>أغنية لكِ</h2>
+    <div id="moon" aria-hidden="true"></div>
+    <p class="music-title">We Wish You a Merry Christmas 🎄</p>
+    <p dir="ltr" class="sub">and a Happy New Year</p>
+    <button class="action" id="play">▶ شغّلي · Play</button>
+    <p class="friend-note">لحن بسيط بيتشغّل من الموقع نفسه.</p>
+  </section>
+  <section class="end">
+    <div class="eyebrow">A FRIENDLY WISH FROM YOUSSEF</div>
+    <h2>Happy New Year</h2>
+    <p>يا رب تكون سنة خفيفة ولطيفة عليكي، مليانة نجاح وضحك وذكريات حلوة.<br>ونفضل دايمًا صحاب، وكل سنة وإنتِ بخير 🤍</p>
+    <p style="color:#a8dcff">يوسف</p>
+  </section>
+</main>
+<footer>Made with good wishes • 2027</footer>
+<script>
+const $=id=>document.getElementById(id);
+let code='';
+const dots=()=>{$('dots').textContent=(code+'••••••••').slice(0,8)};
+function tryUnlock(){
+  if(code==='07112009'){
+    $('lock').hidden=true;$('main').hidden=false;window.scrollTo(0,0);
+    // Start the tune immediately after the successful keypad interaction.
+    // Browsers require a user gesture before audio can play.
+    music(true);
+    for(let i=0;i<5;i++)setTimeout(boom,i*320);
+  }else{$('error').textContent='الرمز مش مظبوط، جرّبي تاني 🤍';code='';dots()}
+}
+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{
+  const b=document.createElement('button');b.className='key';b.textContent=k===''?'':k;b.type='button';
+  if(k==='')b.style.visibility='hidden';
+  b.addEventListener('click',()=>{
+    $('error').textContent='';
+    if(k==='⌫')code=code.slice(0,-1);else if(k!=='')code=(code+k).slice(0,8);
+    dots();if(code.length===8)tryUnlock();
+  });$('pad').appendChild(b);
+});
+$('unlock').addEventListener('click',tryUnlock);
+
+// Interactive constellation: each star reveals a friendly, non-romantic wish.
+const lines=[
+'يا دكتورة المستقبل، إحنا واثقين إنك هتعملي حاجات كبيرة 🩺',
+'ضحكتك بتخلّي القعدة ألطف 😄',
+'يارب كل تعبك يتحوّل لنجاح تفرحي بيه.',
+'خلي عندك دايمًا وقت لنفسك وراحتك.',
+'سنة جديدة فيها فرص حلوة كتير.',
+'ربنا يسهّل كل امتحان وكل خطوة في طريقك.',
+'افتكري إنك قدّ أي حاجة بتجتهدي عشانها.',
+'يارب حواليكي دايمًا ناس جدعة وصحبة حلوة.',
+'كل إنجاز صغير هو خطوة كبيرة لقدّام.',
+'خليكي دايمًا على طبيعتك، دي أحلى حاجة.',
+'يارب تسمعي أخبار تفرّح قلبك قريب.',
+'ماتنسيش تحتفلي بنفسك وبكل حاجة وصلتلها.',
+'أتمنالك أيام هادية وبال مرتاح.',
+'كل سنة وإنتِ أقرب لحلمك.',
+'يارب السنة دي تكون مليانة ضحك ومواقف تتحكي.',
+'ربنا يحفظك ويبعد عنك أي حاجة تضايقك.',
+'صاحبة لطيفة تستاهل كل الخير.',
+'خلي الطموح كبير، وخطواتك ثابتة.',
+'يارب تلاقي نتيجة تعبك قدام عينك.',
+'أيام حلوة وذكريات أحلى في انتظارك.',
+'خدي بالك من نفسك وسط كل انشغالاتك.',
+'ربنا يكتبلك الخير في كل طريق تختاريه.',
+'سنة فيها نجاحات كتير وأسباب أكتر للابتسامة ✨',
+'وفي الآخر… نفضل صحاب طول العمر 🤍'
+];
+const pts=Array.from({length:24},(_,i)=>{
+  const a=i*Math.PI/12-Math.PI/2, r=i%2?91:128;
+  return [150+r*Math.cos(a),150+r*Math.sin(a)];
+});
+let at=0;const stars=pts.map((p,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent='✦';b.setAttribute('aria-label','النجمة '+(i+1));
+  b.style.left=p[0]+'px';b.style.top=p[1]+'px';
+  b.addEventListener('click',()=>{
+    if(i!==at)return;
+    $('say').textContent=lines[i];at++;
+    stars.forEach((s,j)=>s.classList.toggle('active',j===at));
+    $('progress').textContent=at<24?`نجمة ${at+1} من 24`:'خلصت الأمنيات كلها ✨';
+    $('line').setAttribute('points',pts.slice(0,at+(at===24?1:0)).concat(at===24?[pts[0]]:[]).map(p=>p.join(',')).join(' '));
+    if(at===24)boom();
+  });
+  $('sky').appendChild(b);return b;
+});
+stars[0].classList.add('active');
+
+// Small synthesized version of the traditional public-domain tune.
+const tune='294,1 392,1 392,.5 440,.5 392,.5 370,.5 330,1 330,1 330,1 440,1 440,.5 494,.5 440,.5 392,.5 370,1 294,1 294,1 494,1 494,.5 523,.5 494,.5 440,.5 392,1 330,1 294,.5 294,.5 330,1 440,1 370,1 392,2'.split(' ').map(v=>v.split(',').map(Number));
+let audio=null,timer=null,noteIndex=0;
+function playNote(freq,duration,volume){
+  const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
+  osc.type='triangle';osc.frequency.value=freq;gain.gain.setValueAtTime(volume,now);
+  gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain).connect(audio.destination);
+  osc.start(now);osc.stop(now+duration);
+}
+function nextNote(){
+  const [freq,beats]=tune[noteIndex];playNote(freq*2,beats*.58,.12);playNote(freq/2,beats*.5,.045);
+  noteIndex=(noteIndex+1)%tune.length;timer=setTimeout(nextNote,beats*420+(noteIndex===0?850:0));
+}
+function music(on){
+  if(timer){clearTimeout(timer);timer=null}
+  if(on){audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();noteIndex=0;nextNote()}
+  $('moon').classList.toggle('on',on);$('play').textContent=on?'⏸ وقّفي · Pause':'▶ شغّلي · Play';
+}
+$('play').addEventListener('click',()=>music(!timer));
+
+// Star field and gentle fireworks.
+const canvas=$('c'),ctx=canvas.getContext('2d');let W=0,H=0,starsBg=[],sparks=[];
+function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  starsBg=Array.from({length:Math.min(260,Math.floor(W*.55))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.35+.25,p:Math.random()*6,s:.006+Math.random()*.012}));
+}
+function boom(){
+  const x=W*(.22+Math.random()*.56),y=H*(.15+Math.random()*.35);
+  for(let i=0;i<65;i++){const a=Math.random()*Math.PI*2,v=Math.random()*2.8+.7;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1})}
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const s of starsBg){s.p+=s.s;ctx.globalAlpha=.22+(Math.sin(s.p)+1)*.32;ctx.fillStyle='#d9efff';ctx.fillRect(s.x,s.y,s.r,s.r)}
+  sparks=sparks.filter(p=>p.life>0);
+  for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.life-=.016;ctx.globalAlpha=p.life;ctx.fillStyle='#a9dcff';ctx.fillRect(p.x,p.y,2,2)}
+  ctx.globalAlpha=1;requestAnimationFrame(draw);
+}
+addEventListener('resize',resize);resize();draw();
+
+const newYear=new Date(2027,0,1,0,0,0);
+function countdown(){
+  const seconds=Math.floor((newYear-Date.now())/1000);
+  $('count').textContent=seconds>0?`باقي ${Math.floor(seconds/3600)} ساعة و ${Math.floor(seconds/60)%60} دقيقة و ${seconds%60} ثانية`:'أهلًا بسنة 2027 ✨';
+}
+countdown();setInterval(countdown,1000);
+</script>
+</body>
+</html>
